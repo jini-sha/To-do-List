@@ -1,0 +1,588 @@
+:root {
+    --primary-color: #f8ede3;
+    --secondary-color: #bdd2b6;
+    --accent-color: #f4f4f1;
+    padding: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: var(--primary-color);
+
+}
+
+.container {
+    display: flex;
+    flex-wrap: nowrap;
+    max-width: 1100px;
+    min-height: 660px;
+    margin: auto;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: color-mix(in srgb, var(--secondary-color) 30%, transparent);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar {
+    width: 200px;
+    padding: 45px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: default;
+}
+
+.sidebar h2 {
+    margin: 0px;
+}
+
+.sidebar h1 {
+    font-size: 30px;
+}
+
+.heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar li {
+    margin: 6px 0;
+    font-size: 14px;
+    color: #444;
+}
+
+.main-content {
+    flex: 1;
+    padding: 15px 15px 0px 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0px 20px 0px 20px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 25px 15px 25px;
+    border-radius: 12px;
+    background-color: color-mix(in srgb, var(--accent-color) 60%, transparent);
+}
+
+.date {
+    font-size: 1.2em;
+    margin-right: auto;
+    cursor: default;
+}
+
+.profile-icon i {
+    margin-left: 20px;
+}
+
+.search-bar input {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.add-list-btn {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.middle-section {
+    margin-top: 12px;
+    padding: 15px 20px;
+    height: 475px;
+    margin-left: auto;
+    border-radius: 12px;
+    background-color: color-mix(in srgb, var(--accent-color) 60%, transparent);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.tabs {
+    display: flex;
+    gap: 1px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    width: fit-content;
+    background-color: #ddd;
+}
+
+.tabs button {
+    padding: 6px 16px;
+    border: none;
+    border-radius: 12px;
+    background-color: #ddd;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.tabs .active {
+    background-color: var(--secondary-color);
+}
+
+input[type="checkbox"] {
+    transform: scale(1.5);
+}
+
+.more-button {
+    display: flex;
+    justify-content: flex-end;
+    flex-grow: 1;
+}
+
+.more-options {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #555;
+    user-select: none;
+}
+
+.more-options:hover {
+    color: #000;
+}
+
+.task-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, max-content));
+    gap: 30px;
+    justify-content: flex-start;
+    overflow-y: auto;
+}
+
+.task-card {
+    width: 260px;
+    height: 95px;
+    background-color: var(--secondary-color);
+    border-radius: 15px;
+    padding: 16px;
+    /* position: absolute; */
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.task-card.reminder-1h {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+    background-color: var(--secondary-color);
+    overflow: hidden;
+    padding: 16px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.task-card.reminder-1h::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: red;
+    border-radius: 3px 3px 0 0;
+    filter: blur(10px);
+    opacity: 0.8;
+    box-shadow: 0 0 10px red, 0 0 20px red, 0 0 30px red, 0 0 40px red;
+    animation: glowPulse 1.5s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes glowPulse {
+    0% {
+        opacity: 0.6;
+        filter: blur(8px);
+        box-shadow: 0 0 10px red, 0 0 20px red, 0 0 30px red, 0 0 40px red;
+    }
+
+    50% {
+        opacity: 1;
+        filter: blur(12px);
+        box-shadow: 0 0 20px red, 0 0 40px red, 0 0 60px red, 0 0 80px red;
+    }
+
+    100% {
+        opacity: 0.6;
+        filter: blur(8px);
+        box-shadow: 0 0 10px red, 0 0 20px red, 0 0 30px red, 0 0 40px red;
+    }
+}
+
+
+
+.task-card:hover {
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+.task-cards::-webkit-scrollbar {
+    width: 8px;
+}
+
+.task-card.reminder-12h::before,
+.task-card.reminder-1h::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    border-radius: 4px 4px 0 0;
+}
+
+
+.status-star {
+    font-size: 16px;
+    color: gold;
+    margin-left: 5px;
+}
+
+.status-star::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 10;
+    content: "\f005";
+    font-size: 12px;
+    color: #bbb;
+    text-shadow: 0 0 1px black;
+    vertical-align: middle;
+}
+
+.status-star.active::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: "\f005";
+    font-size: 12px;
+    color: gold;
+    text-shadow: 0 0 1px black;
+    vertical-align: middle;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.modal-content {
+    background-color: color-mix(in srgb, var(--secondary-color) 40%, white);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content button {
+    margin: 5px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+
+#confirm-delete {
+    background-color: color-mix(in srgb, var(--secondary-color) 80%, white);
+}
+
+#cancel-delete {
+    background-color: color-mix(in srgb, var(--secondary-color) 40%, white);
+
+}
+
+.status-dot.low {
+    background-color: green;
+}
+
+.status-dot.medium {
+    background-color: orange;
+}
+
+.status-dot.high {
+    background-color: red;
+}
+
+.task-header {
+    display: flex;
+    align-items: center;
+    cursor: default;
+}
+
+.task-header h4 {
+    margin: 0 0 0 2px;
+    font-size: 18px;
+}
+
+.task-card p {
+    font-size: 14px;
+    margin: 3px 0 0 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.task-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    font-size: 13px;
+}
+
+.status-dot,
+.priority-dot {
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+}
+
+.priority-dot {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.priority-dot.selected {
+    border-color: #2e696a;
+}
+
+.green {
+    background-color: #3cb371;
+}
+
+.orange {
+    background-color: #ffa500;
+}
+
+.red {
+    background-color: #ff4d4d;
+}
+
+.popup-menu,
+.popup-detail {
+    position: fixed;
+    background: var(--secondary-color);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    padding: 7px;
+    z-index: 1000;
+}
+
+.popup-menu {
+    width: 60px;
+    gap: 20px;
+}
+
+.popup-menu .menu-btn {
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    z-index: 9998;
+}
+
+.popup-detail {
+    background: #d5e3d4;
+    width: 50%;
+    height: 80%;
+    padding: 20px;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    z-index: 9999;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.popup-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.close-btn {
+    cursor: pointer;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+#edit-form {
+    background: none;
+    backdrop-filter: none;
+    padding: 24px;
+    border-radius: 16px;
+    max-width: 500px;
+    margin: 20px auto;
+    color: #0b3d0b;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#edit-edit-view.controls {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#edit-form input,
+#edit-form select,
+#edit-form textarea {
+    background: rgba(255, 255, 255, 0.1);
+    color: #0b3d0b;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+#edit-form input::placeholder,
+#edit-form textarea::placeholder {
+    color: rgba(11, 61, 11, 0.6);
+}
+
+#edit-form input:focus,
+#edit-form select:focus,
+#edit-form textarea:focus {
+    border-color: #2e696a;
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+}
+
+#edit-description {
+    width: 100%;
+    min-height: 150px;
+    max-height: 300px;
+    resize: vertical;
+}
+
+#edit-form button#save-edit {
+    background: #2e696a;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+    font-weight: 500;
+}
+
+#edit-form label {
+    display: block;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1;
+}
+
+.full-width {
+    flex-direction: column;
+    width: 100%;
+}
+
+.priority-options {
+    display: flex;
+    gap: 8px;
+}
+
+
+
+#sort-options {
+    color: #333;
+    padding: 7px;
+    display: none;
+    position: absolute;
+    background: color-mix(in srgb, var(--secondary-color) 80%, transparent);
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        flex: 1;
+        width: 100%;
+    }
+}
